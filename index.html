@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Core Summary: Skills & Connectors (2026)</title>
+    <style>
+        :root {
+            --slate-900: #0f172a;
+            --slate-800: #1e293b;
+            --slate-700: #334155;
+            --slate-600: #475569;
+            --slate-100: #f1f5f9;
+            --slate-50: #f8fafc;
+            --indigo-600: #4f46e5;
+            --indigo-700: #4338ca;
+            --indigo-50: #e0e7ff;
+            --emerald-600: #059669;
+            --emerald-700: #047857;
+            --emerald-50: #ecfdf5;
+            --amber-600: #d97706;
+            --amber-50: #fef3c7;
+            --border: #e2e8f0;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--slate-50);
+            color: var(--slate-800);
+            line-height: 1.6;
+            margin: 0;
+            padding: 24px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        h1 {
+            color: var(--slate-900);
+            margin: 0 0 8px 0;
+            font-size: 2.25rem;
+            font-weight: 800;
+            letter-spacing: -0.025em;
+        }
+
+        .subtitle {
+            color: var(--slate-600);
+            font-size: 1.15rem;
+            margin: 0;
+        }
+
+        /* --- THE ONE IDEA PILL BANNER --- */
+        .core-concept-banner {
+            background-color: var(--slate-900);
+            color: white;
+            padding: 24px;
+            border-radius: 16px;
+            margin-bottom: 32px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .core-concept-banner h2 {
+            margin: 0 0 12px 0;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--indigo-50);
+        }
+
+        .pill-container {
+            display: block;
+            margin-bottom: 16px;
+        }
+
+        .pill {
+            display: block;
+            background: rgba(255, 255, 255, 0.1);
+            border-left: 4px solid var(--indigo-600);
+            padding: 12px 16px;
+            margin-bottom: 10px;
+            border-radius: 0 8px 8px 0;
+            font-size: 1.05rem;
+        }
+        .pill strong { color: #fff; }
+
+        /* --- GRAPHIC KITCHEN ANALOGY DIAGRAM --- */
+        .diagram-container {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 32px;
+        }
+
+        .diagram-title {
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: var(--slate-900);
+            font-size: 1.1rem;
+        }
+
+        .diagram-grid {
+            display: table;
+            width: 100%;
+        }
+
+        .diagram-col {
+            display: table-cell;
+            width: 33.33%;
+            padding: 0 12px;
+            vertical-align: top;
+        }
+
+        .diagram-box {
+            background: var(--slate-50);
+            border: 1px dashed var(--slate-600);
+            border-radius: 8px;
+            padding: 16px;
+            height: 100%;
+            text-align: center;
+        }
+
+        .diagram-box h4 {
+            margin: 0 0 8px 0;
+            font-size: 1rem;
+        }
+
+        /* --- TWO UPGRADES GRID --- */
+        .grid {
+            display: table;
+            width: 100%;
+            table-layout: fixed;
+            margin-bottom: 32px;
+        }
+
+        .card-wrapper {
+            display: table-cell;
+            width: 50%;
+            padding: 0 12px;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            height: 220px;
+            position: relative;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 20px -8px rgba(0, 0, 0, 0.15);
+        }
+
+        .card h3 {
+            margin: 0 0 12px 0;
+            font-size: 1.3rem;
+            color: var(--slate-900);
+        }
+
+        .card p {
+            margin: 0 0 16px 0;
+            color: var(--slate-600);
+            font-size: 0.95rem;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .badge-indigo { background-color: var(--indigo-50); color: var(--indigo-600); }
+        .badge-emerald { background-color: var(--emerald-50); color: var(--emerald-600); }
+        
+        .click-prompt {
+            position: absolute;
+            bottom: 16px;
+            right: 24px;
+            font-size: 0.8rem;
+            color: var(--indigo-600);
+            font-weight: 600;
+        }
+
+        /* --- INTERACTIVE SCENARIO DIAGNOSTIC MATRIX --- */
+        .interactive-section {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 32px;
+        }
+
+        .matrix-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 16px;
+            font-size: 0.95rem;
+        }
+
+        .matrix-table th {
+            background-color: var(--slate-100);
+            color: var(--slate-900);
+            text-align: left;
+            padding: 12px;
+            font-weight: 600;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .matrix-table td {
+            padding: 12px;
+            border-bottom: 1px solid var(--border);
+            vertical-align: top;
+        }
+
+        /* --- MODAL POP-UP SYSTEM --- */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(4px);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 32px;
+            border-radius: 16px;
+            max-width: 600px;
+            width: 100%;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            position: relative;
+            animation: slideUp 0.25s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(15px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--slate-600);
+            cursor: pointer;
+            border: none;
+            background: none;
+        }
+
+        .close-btn:hover { color: var(--slate-900); }
+
+        .modal h2 {
+            margin-top: 0;
+            color: var(--slate-900);
+            font-size: 1.6rem;
+        }
+
+        .modal h4 {
+            margin: 20px 0 8px 0;
+            color: var(--slate-900);
+            font-size: 1.05rem;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 4px;
+        }
+
+        .modal ul {
+            padding-left: 20px;
+            margin: 0;
+        }
+
+        .modal li {
+            margin-bottom: 8px;
+        }
+
+        /* Responsive Layouts */
+        @media (max-width: 768px) {
+            .grid, .diagram-grid { display: block; }
+            .card-wrapper, .diagram-col { display: block; width: 100%; padding: 0; margin-bottom: 16px; }
+            .card { height: auto; min-height: 180px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Skills &amp; Connectors</h1>
+            <p class="subtitle">Foundation Architecture &amp; System Integration Summary</p>
+        </header>
+
+        <div class="core-concept-banner">
+            <h2>The Core Architecture Lifecycle</h2>
+            <div class="pill-container">
+                <div class="pill">💬 <strong>One-time Chat:</strong> Dictates what an AI should do <strong>this once</strong>. It is transient and completely stateless.</div>
+                <div class="pill">⚡ <strong>A Skill:</strong> Teaches the AI structural steps on how to execute a task <strong>every time</strong>.</div>
+                <div class="pill">🛠️ <strong>A Connector:</strong> Hands the AI safe execution <strong>arms and legs</strong> to directly interact with external tools and apps.</div>
+            </div>
+        </div>
+
+        
+        <div class="diagram-container">
+            <div class="diagram-title">The Professional Kitchen Paradigm</div>
+            <div class="diagram-grid">
+                <div class="diagram-col">
+                    <div class="diagram-box" style="border-color: var(--indigo-600); background: var(--indigo-50);">
+                        <h4 style="color: var(--indigo-700)">📜 The Recipes (Skills)</h4>
+                        <p style="font-size: 0.85rem; color: var(--slate-700); margin: 0;">Step-by-step instructions. Formats currencies, groups metrics, applies custom checklists systematically every run.</p>
+                    </div>
+                </div>
+                <div class="diagram-col">
+                    <div class="diagram-box" style="border-color: var(--emerald-600); background: var(--emerald-50);">
+                        <h4 style="color: var(--emerald-700)">🍳 The Kitchen (Connectors)</h4>
+                        <p style="font-size: 0.85rem; color: var(--slate-700); margin: 0;">The operational tools and pantry. Native access parameters into Google Drive, Gmail, Slack, and internal spreadsheets.</p>
+                    </div>
+                </div>
+                <div class="diagram-col">
+                    <div class="diagram-box" style="border-color: var(--slate-900); background: var(--slate-100);">
+                        <h4>🍽️ Reliable Delivery</h4>
+                        <p style="font-size: 0.85rem; color: var(--slate-700); margin: 0;">The systemic fusion of both yields identical, high-grade structural outputs with zero hand-holding or copy-pasting.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid">
+            <div class="card-wrapper">
+                <div class="card" onclick="openModal('skill-modal')">
+                    <span class="badge badge-indigo">Upgrade 1</span>
+                    <h3>What is a Skill?</h3>
+                    <p>A folder-level plain text asset containing localized instruction manifests that automate repetitive user workflows dynamically.</p>
+                    <span class="click-prompt">Expand Architecture &rarr;</span>
+                </div>
+            </div>
+            <div class="card-wrapper">
+                <div class="card" onclick="openModal('connector-modal')">
+                    <span class="badge badge-emerald">Upgrade 2</span>
+                    <h3>What is a Connector?</h3>
+                    <p>A secure technical link built on the open Model Context Protocol (MCP) standard giving AI systems programmatic hands.</p>
+                    <span class="click-prompt">Expand Architecture &rarr;</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="interactive-section">
+            <div class="diagram-title">System Diagnostic Selection Rule</div>
+            <p style="margin: 0; color: var(--slate-600); font-size: 0.95rem;">Evaluate your workflow drag against this rubric to determine deployment configuration:</p>
+            <table class="matrix-table">
+                <thead>
+                    <tr>
+                        <th>Core Operational Friction</th>
+                        <th>Architectural Fix</th>
+                        <th>Concrete System Example</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>"I have to keep re-explaining the format, rules, and voice constraints."</td>
+                        <td><span class="badge badge-indigo">Skill</span></td>
+                        <td>Brand Style Guides, SOAP clinical logs, Board-paper skeletons.</td>
+                    </tr>
+                    <tr>
+                        <td>"I am constantly copy-pasting raw data out of external applications."</td>
+                        <td><span class="badge badge-emerald">Connector</span></td>
+                        <td>Querying a financial ledger sheet from a linked Google Drive directory.</td>
+                    </tr>
+                    <tr>
+                        <td>"I query live application files AND require the output in my specific layout."</td>
+                        <td><span class="badge badge-indigo">Skill</span> + <span class="badge badge-emerald">Connector</span></td>
+                        <td>Running automated end-of-month client closes or drafting weekly social batches.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div id="skill-modal" class="modal" onclick="closeModal(event, 'skill-modal')">
+        <div class="modal-content">
+            <button class="close-btn" onclick="document.getElementById('skill-modal').style.display='none'">&times;</button>
+            <h2>Anatomy of a Skill</h2>
+            <p style="color: var(--slate-600);">At a structural level, a Skill is shockingly simple: it is an isolated folder on disk containing an explicit <code>SKILL.md</code> markdown configuration file.</p>
+            
+            <h4>Structural Components</h4>
+            <ul>
+                <li><strong>Identity Header:</strong> Houses a unique programmatic name and a targeted search summary.</li>
+                <li><strong>Progressive Disclosure:</strong> The AI doesn't load the full text block continuously. It queries the short description first, cleanly activating the sub-modules only when user intent calls for it.</li>
+                <li><strong>Automatic Triggering:</strong> In modern interfaces like Claude.ai, skills fire seamlessly via natural language mapping. Slash commands (<code>/</code>) act as explicit overrides.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div id="connector-modal" class="modal" onclick="closeModal(event, 'connector-modal')">
+        <div class="modal-content">
+            <button class="close-btn" onclick="document.getElementById('connector-modal').style.display='none'">&times;</button>
+            <h2>Anatomy of a Connector</h2>
+            <p style="color: var(--slate-600);">Connectors leverage the standardized <strong>Model Context Protocol (MCP)</strong> layer to link system brains to targeted digital app endpoints safely.</p>
+            
+            <h4>Security &amp; Permissibility Controls</h4>
+            <ul>
+                <li><strong>Permission Inheritance:</strong> Connectors can never read or bypass files that your base user account cannot naturally access. System boundaries are strictly preserved.</li>
+                <li><strong>Read-Only Scoping:</strong> High-security practice dictates initializing connectors in read-only configurations, enabling write capabilities (sending emails, modifying spreadsheets) only after verification.</li>
+                <li><strong>Context Isolation:</strong> Connectors must be manually toggled or approved per thread, keeping active chat contexts safe from third-party drift.</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        function openModal(id) {
+            document.getElementById(id).style.display = 'flex';
+        }
+
+        function closeModal(event, id) {
+            if (event.target.id === id) {
+                document.getElementById(id).style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>
